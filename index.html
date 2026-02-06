@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Will you be my Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="bg-hearts" aria-hidden="true"></div>
+    <div id="rain-container" class="rain-container" aria-hidden="true"></div>
+    <div id="heart-burst-container" class="heart-burst-container" aria-hidden="true"></div>
+    <div id="app">
+      <section id="landing" class="step active">
+        <div class="landing-card">
+        <div class="hero-image-wrap">
+          <img id="hero-image" src="" alt="" />
+        </div>
+        <h1 class="question">Will you be my Valentine?</h1>
+        <p id="question-sub" class="question-sub">(please say yes)</p>
+        <div class="buttons-wrap">
+          <button type="button" id="btn-yes" class="btn btn-yes">Yes</button>
+          <button type="button" id="btn-no" class="btn btn-no">No</button>
+        </div>
+        </div>
+      </section>
+
+      <section id="form-section" class="step">
+        <div class="form-card">
+        <span class="little-heart" aria-hidden="true">♥</span>
+        <h2>Your dream date — you pick</h2>
+        <p class="form-intro">I'll make it happen.</p>
+        <form id="preferences-form">
+          <label for="email">Where should I send the invitation?</label>
+          <input type="email" id="email" name="email" required placeholder="@gmail.com" />
+
+          <label for="food">Food</label>
+          <select id="food" name="food">
+            <option value="">Choose...</option>
+            <option value="Italian">Italian</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Filipino">Filipino</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Me?? *heart eyes*">Me??</option>
+            <option value="Surprise me">Surprise me</option>
+          </select>
+
+          <label for="place">Where to?</label>
+          <select id="place" name="place">
+            <option value="">Choose...</option>
+            <option value="Restaurant">Restaurant</option>
+            <option value="Malls">Malls</option>
+            <option value="Park">Park</option>
+            <option value="My Place?? *heart eyes*">My Place??</option>
+            <option value="Your choice">Your choice</option>
+          </select>
+
+          <label for="datetime">When?</label>
+          <input type="datetime-local" id="datetime" name="datetime" />
+
+          <label for="special">Anything else?</label>
+          <textarea id="special" name="special" rows="3" placeholder="Surprise me, or just say what you want..."></textarea>
+
+          <button type="submit" id="btn-confirm" class="btn btn-confirm">Confirm</button>
+        </form>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="success-section" class="step">
+        <div class="success-card">
+        <span class="success-heart" aria-hidden="true">♥</span>
+        <h2>You're all set</h2>
+        <p id="success-text" class="success-text"></p>
+        <p class="success-sub">Can't wait to see you.</p>
+        <p class="success-extra">It's gonna be good.</p>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
