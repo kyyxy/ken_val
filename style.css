@@ -1,0 +1,441 @@
+:root {
+  --bg: #fff5f6;
+  --bg-warm: #ffebee;
+  --card: #fff;
+  --card-soft: rgba(255, 255, 255, 0.85);
+  --text: #3d2828;
+  --text-soft: #6b5555;
+  --accent: #e07a8a;
+  --accent-soft: #f4c2c9;
+  --yes: #7bc67e;
+  --no: #e07a8a;
+  --radius: 24px;
+  --radius-sm: 16px;
+  --shadow: 0 8px 32px rgba(120, 60, 70, 0.14);
+  --shadow-soft: 0 6px 20px rgba(120, 60, 70, 0.1);
+  --min-touch: 48px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(165deg, var(--bg) 0%, var(--bg-warm) 40%, #ffe0e5 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  padding: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle floating hearts in the background */
+.bg-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(244, 194, 201, 0.4) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(224, 122, 138, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 40% 40%, rgba(255, 182, 193, 0.25) 0%, transparent 40%);
+  opacity: 0.9;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+}
+
+.step {
+  display: none;
+  width: 100%;
+  max-width: 440px;
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Landing card */
+.landing-card {
+  width: 100%;
+  background: var(--card-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.hero-image-wrap {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 22px;
+  aspect-ratio: 4/3;
+  background: var(--accent-soft);
+}
+
+.hero-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.question {
+  font-size: clamp(1.65rem, 5vw, 2.2rem);
+  text-align: center;
+  margin: 0 0 6px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.question-sub {
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  margin: 0 0 28px;
+  font-weight: 600;
+}
+
+.buttons-wrap {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+}
+
+.btn {
+  min-height: var(--min-touch);
+  min-width: 124px;
+  padding: 14px 28px;
+  font-size: 1.12rem;
+  font-family: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-yes:hover {
+  animation: gentleBounce 0.5s ease;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(-6px); }
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-yes {
+  background: linear-gradient(180deg, #8ed491 0%, var(--yes) 100%);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+
+  --yes-scale: 1;
+  --shake-x: 0px;
+
+  transform: scale(var(--yes-scale)) translateX(var(--shake-x));
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+
+/* YES reacts when NO is clicked */
+.btn-yes.shake {
+  animation: cuteShake 0.6s ease;
+  font-weight: 1000;
+}
+
+
+
+.btn-yes:hover {
+  box-shadow: 0 10px 28px rgba(123, 198, 126, 0.4);
+}
+
+.btn-no {
+  background: linear-gradient(180deg, #eca0ab 0%, var(--no) 100%);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-no:hover {
+  box-shadow: 0 10px 28px rgba(224, 122, 138, 0.4);
+}
+
+.btn-no:focus-visible,
+.btn-yes:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* Form card */
+.form-card {
+  width: 100%;
+  background: var(--card-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 32px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+}
+
+.little-heart {
+  display: block;
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+#form-section h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+  text-align: center;
+  color: var(--text);
+}
+
+.form-intro {
+  font-size: 1.02rem;
+  color: var(--text-soft);
+  margin: 0 0 26px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+#preferences-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#preferences-form label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+#preferences-form input,
+#preferences-form select,
+#preferences-form textarea {
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 16px;
+  font-family: inherit;
+  border: 2px solid #ecd5d9;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#preferences-form input:focus,
+#preferences-form select:focus,
+#preferences-form textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(224, 122, 138, 0.2);
+}
+
+#preferences-form textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+.btn-confirm {
+  margin-top: 12px;
+  background: linear-gradient(180deg, #eca0ab 0%, var(--accent) 100%);
+  color: #fff;
+  min-height: var(--min-touch);
+  font-size: 1.12rem;
+}
+
+.btn-confirm:hover {
+  box-shadow: 0 10px 28px rgba(224, 122, 138, 0.45);
+}
+
+.form-message {
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+  min-height: 1.4em;
+}
+
+.form-message.error {
+  color: #b33;
+}
+
+/* Success card */
+.success-card {
+  width: 100%;
+  background: var(--card-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 36px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.success-heart {
+  display: inline-block;
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+  animation: heartPulse 1.5s ease-in-out infinite;
+}
+
+#success-section h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 14px;
+  text-align: center;
+  color: var(--text);
+}
+
+.success-text {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--text);
+}
+
+.success-sub {
+  margin: 20px 0 0;
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  font-weight: 700;
+  text-align: center;
+}
+
+.success-extra {
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Rain (when she keeps clicking No) */
+.rain-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.rain-drop {
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: linear-gradient(to bottom, transparent, rgba(150, 180, 220, 0.6));
+  border-radius: 1px;
+  top: -24px;
+  animation: rainFall linear forwards;
+  will-change: transform;
+}
+
+@keyframes rainFall {
+  to {
+    transform: translateY(calc(100vh + 30px));
+  }
+}
+
+/* Heart burst (when she clicks Yes) */
+.heart-burst-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart-burst-container .heart {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0;
+  animation: heartBurst 1.4s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes heartBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.3);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(var(--tx), var(--ty)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.5);
+  }
+}
+
+@keyframes cuteShake {
+  0%   { --shake-x: 0px; }
+  15%  { --shake-x: -4px; }
+  30%  { --shake-x: 4px; }
+  45%  { --shake-x: -3px; }
+  60%  { --shake-x: 3px; }
+  75%  { --shake-x: -2px; }
+  100% { --shake-x: 0px; }
+}
+
